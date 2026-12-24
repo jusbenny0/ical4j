@@ -87,4 +87,26 @@ class TemporalAdapterTest extends Specification {
         ZonedDateTime.parse('2006-01-01T00:00:00Z') | ZonedDateTime.parse('2006-01-08T00:00:00Z') | true
         ZonedDateTime.parse('2006-01-08T00:00:00Z') | ZonedDateTime.parse('2006-01-01T00:00:00Z') | false
     }
+
+    def 'verify toString with zoneId preserves DATE values including ZoneOffset.UTC'() {
+        expect:
+        new TemporalAdapter(temporal).toString(zoneId) == expectedValue
+
+        where:
+        temporal                                                                     | zoneId                    | expectedValue
+        LocalDate.of(2026, 12, 24)                                                   | ZoneOffset.UTC            | '20261224'
+        LocalDate.of(2026, 12, 24)                                                   | ZoneId.of('Z')            | '20261224'
+        LocalDate.of(2026, 12, 24)                                                   | ZoneId.of('+00:00')       | '20261224'
+        LocalDate.of(2026, 12, 24)                                                   | ZoneId.of('UTC')          | '20261224'
+        LocalDate.of(2026, 12, 24)                                                   | ZoneId.of('Europe/Berlin')| '20261224'
+        Instant.parse('2026-12-24T12:00:00Z')                                        | ZoneOffset.UTC            | '20261224T120000Z'
+        ZonedDateTime.of(2026, 12, 24, 14, 0, 0, 0, ZoneId.of('Europe/Berlin'))      | ZoneOffset.UTC            | '20261224T130000Z'
+        LocalDateTime.of(2026, 12, 24, 12, 0, 0)                                     | ZoneOffset.UTC            | '20261224T120000Z'
+    }
+
+    def 'verify DateList toString with ZoneOffset.UTC formats DATE values'() {
+        expect:
+        new DateList([LocalDate.of(2026, 12, 24), LocalDate.of(2026, 12, 25)]).toString(ZoneOffset.UTC) == '20261224,20261225'
+        TemporalAdapter.parse('20261224').toString(ZoneOffset.UTC) == '20261224'
+    }
 }

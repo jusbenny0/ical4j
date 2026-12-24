@@ -192,10 +192,10 @@ public class TemporalAdapter<T extends Temporal> implements Serializable {
      * @return a string
      */
     private String toString(T temporal, ZoneId zoneId) {
-        if (ZoneOffset.UTC.equals(zoneId)) {
-            return toInstantString(temporal);
-        } else if (!isDateTimePrecision(temporal)) {
+        if (!isDateTimePrecision(temporal)) {
             return toString(CalendarDateFormat.DATE_FORMAT, temporal);
+        } else if (ZoneOffset.UTC.equals(zoneId)) {
+            return toInstantString(temporal);
         } else {
             if (isFloating(getTemporal())) {
                 return toString(CalendarDateFormat.FLOATING_DATE_TIME_FORMAT, temporal);
