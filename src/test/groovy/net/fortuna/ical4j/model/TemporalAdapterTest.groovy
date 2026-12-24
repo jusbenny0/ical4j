@@ -106,7 +106,8 @@ class TemporalAdapterTest extends Specification {
 
     def 'verify DateList toString with ZoneOffset.UTC formats DATE values'() {
         expect:
-        new DateList([LocalDate.of(2026, 12, 24), LocalDate.of(2026, 12, 25)]).toString(ZoneOffset.UTC) == '20261224,20261225'
+        new DateList<>(LocalDate.of(2026, 12, 24), LocalDate.of(2026, 12, 25)).toString(ZoneOffset.UTC) == '20261224,20261225'
+        DateList.parse('20261224,20261225').toString(ZoneOffset.UTC) == '20261224,20261225'
         TemporalAdapter.parse('20261224').toString(ZoneOffset.UTC) == '20261224'
     }
 }
